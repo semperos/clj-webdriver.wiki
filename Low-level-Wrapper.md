@@ -3,6 +3,8 @@ The following is an example of logging into Github, leveraging the lower-level f
 ```clojure
     ;;; The Harder, Lower-Level Way ;;;
     
+    (def b (start :firefox "https://github.com"))
+
     ;; Click "Login" link
     (->> "//ul[@class='nav logged_out']/li/a[text()='Login']"
          by-xpath
