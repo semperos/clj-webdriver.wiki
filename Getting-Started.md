@@ -23,7 +23,7 @@ Here's an example of logging into Github:
     
     ;; Click the "Log in" button"
     (-> b
-        (<find-it :input {:value "Log"}) ; see special <find-it and <find-it> helpers
+        (find-it :input {:value #"Log"}) ; use regular expressions
         click)                           ; also used optional tag arg, :input
 ```
 
