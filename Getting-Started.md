@@ -31,4 +31,4 @@ Here's an example of logging into Github:
 
 The best API documentation is the Marginalia documentation available [here][clj-webdriver-marg].
 
-[clj-webdriver-marg]: http://semperos.github.com/clj-webdriver/uberdoc.html
+[clj-webdriver-marg]: http://techylinguist.com/project-static/clj-webdriver/uberdoc.html
