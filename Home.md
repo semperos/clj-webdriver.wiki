@@ -7,7 +7,7 @@ Table of Contents:
 * [[Getting Started]]
 * [[Browser API]]
 * [[Element API]]
-* [[Caching]]
+* [[Caching Support]]
 * [[Grid Support]]
 * [[Firefox Support]]
 * [[Low-level Wrapper]]
