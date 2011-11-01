@@ -14,3 +14,5 @@ Support for Firefox currently exceeds that for all other browsers, most notably 
                                               :browser.download.folderList 2
                                               :browser.helperApps.neverAsk.saveToDisk "application/pdf"})))
 ```
+
+**NOTE:** This function has not yet been updated with the latest caching functionality and Driver record architecture. This update will be performed prior to a 0.4.0 release.
