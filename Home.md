@@ -1,6 +1,6 @@
-Welcome to the clj-webdriver wiki!
+**Latest Release:** [0.3.2](http://clojars.org/clj-webdriver)
 
-Control a web browser from your Clojure code. This library leverages the [Selenium-WebDriver](http://code.google.com/p/selenium/) Java library to drive Firefox, Chrome, Safari and Internet Explorer, providing both a thin wrapper over the WebDriver API as well as higher-level Clojure functions to make interacting with the browser easier.
+This library leverages the [Selenium-WebDriver](http://code.google.com/p/selenium/) Java library to drive real GUI browsers like Firefox, Chrome, Safari and Internet Explorer, providing both a thin wrapper over the WebDriver API as well as higher-level Clojure functions to make interacting with the browser easier.
 
 **Table of Contents:**
 
