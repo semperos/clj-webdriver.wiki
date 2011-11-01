@@ -49,7 +49,7 @@ The heart of clj-webdriver's API is the `find-it` function. This function wraps 
 
 [README](https://github.com/semperos/clj-webdriver#readme)
 
-### Waiting ###
+## Waiting ##
 
 The protocol `IWait` provides two functions that allow you to determine how long or under what conditions the driver should "wait" while looking for elements on the page:
 
@@ -60,7 +60,7 @@ The first is `implicit-wait`. This function accepts a numeric value which repres
 
 The second function is `wait-until`. Unlike `implicit-wait`, which affects the driver for the duration of its life, the `wait-until` function is meant for one-off situations where you require the Driver to wait. It accepts both a predicate, which must eventually evaluate to `true`, and a timeout maximum, to cap `wait-until` at a certain number of milliseconds before throwing an exception.
 
-### Window Handling ###
+## Window Handling ##
 
 The protocol `ITargetLocator` provides functionality for handling multiple open windows. Windows are uniquely identified by "handles," which live in the Clojure code as WindowHandle records.
 
@@ -70,7 +70,7 @@ The protocol `ITargetLocator` provides functionality for handling multiple open 
  * `switch-to-window` - Make the window handle passed into this function the new currently-active one
  * `switch-to-other-window` - Iff two windows are open, switch to the other
 
-### Cookie Handling ###
+## Cookie Handling ##
 
 The protocol `IOptions` manages cookie handling (thus called to be consistent with Selenium-WebDriver's API).
 
