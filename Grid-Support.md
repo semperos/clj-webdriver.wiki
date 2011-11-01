@@ -7,6 +7,4 @@ In order to make your Driver instances use the Grid for execution instead of you
  * `new-driver-on-grid` - Start a new WebDriver on the Grid (defaults to blank page)
  * `start-on-grid` - Start a new WebDriver on the Grid and go to a URL
 
-**NOTE:** These functions have not yet been updated with the latest caching functionality and Driver record architecture. These updates will be performed prior to a 0.4.0 release.
-
 These functions are the Grid-based counterparts to the `new-driver` and `start` functions in the core namespace.
