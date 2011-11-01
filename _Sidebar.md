@@ -7,3 +7,7 @@
  * [[Grid Support]]
  * [[Firefox Support]]
  * [[Low-level Wrapper]]
+
+### Contributing ###
+
+ * [[Snippets]]
