@@ -1,4 +1,4 @@
-### Table of Contents ###
+## Table of Contents ##
 
  * [[Getting Started]]
  * [[Browser API]]
@@ -8,11 +8,11 @@
  * [[Firefox Support]]
  * [[Low-level Wrapper]]
 
-### Contributing ###
+## Contributing ##
 
  * [[Snippets]]
  * [[Acknowledgements]]
 
-### Development Topics ###
+## Development Topics ##
 
  * [[Driver Record]]
