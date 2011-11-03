@@ -10,6 +10,7 @@
 
 ## Contributing ##
 
+ * [[How to Contribute]]
  * [[Snippets]]
  * [[Acknowledgements]]
 
