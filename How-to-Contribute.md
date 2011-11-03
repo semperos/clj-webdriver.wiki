@@ -1,6 +1,6 @@
 ## Bug Fixes ##
 
-If you want to fix a bug in the **current release** and want to fix it, please:
+If you find a bug in the **current release** and want to fix it, please:
 
  * Fork this library (use Github)
  * Checkout the branch for the current release (e.g. looks like 0.4.x)
