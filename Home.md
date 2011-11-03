@@ -1,4 +1,4 @@
-**Latest Release:** [0.4.2](http://clojars.org/clj-webdriver) (Thu Nov 03 12:49:03 UTC 2011)
+**Latest Release:** [0.4.3](http://clojars.org/clj-webdriver) (Thu Nov 03 18:48:13 UTC 2011)
 
 This library leverages the [Selenium-WebDriver](http://code.google.com/p/selenium/) Java library to drive real GUI browsers like Firefox, Chrome, Safari and Internet Explorer, providing both a thin wrapper over the WebDriver API as well as higher-level Clojure functions to make interacting with the browser easier.
 
