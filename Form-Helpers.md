@@ -15,7 +15,7 @@ For example:
    {{:name "wowza"} #(input-text % "Text to type.")}])
 ```
 
-As you can see, the *how* looks like what you'd send to `find-it` or use in [[cache rules|Caching Support]]. The *what to do* is just a function that accepts one argument: the element that is found. This means that for single-arity functions like `click`, you can just pass the function, whereas for functions of higher arity you need to provide either an anonymous or partial function that accepts one argument.
+As you can see, the *how* looks like what you'd send to `find-it` or use in [[cache rules|Caching Support]]. The *what to do* is just a function that accepts one argument: the element that is found. This means that for single-arity functions like `click`, you can just pass the function, whereas functions of higher arity need to be "wrapped" with either an anonymous or partial function that accepts one argument (as in the case of `input-text` above).
 
 ### Shortcuts ###
 
