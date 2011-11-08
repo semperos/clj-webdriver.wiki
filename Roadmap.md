@@ -27,7 +27,7 @@ Just as the WebDriver Java object has now been superseded by the Driver record, 
 
 Creating an object for every element on the page you need to identify is a bit heavy. If you need to interact with an element, this makes sense, but if you only need to ensure that the source code of the page includes certain elements with certain HTML attributes, a lighter-weight mechanism could be beneficial.
 
-Idea: Use the `page-source` function to pull down the source of the current page and integrate Christophe Grand's [Enlive](https://github.com/cgrand/enlive) library to allow Enlive-style queries against that source code.
+Idea: Use the `page-source` function to pull down the source of the current page and integrate Christophe Grand's [Enlive](https://github.com/cgrand/enlive) library to allow Enlive-style queries against that source code. Enlive querying is much faster and allows for dealing with the target element's attributes in a normal Clojure map.
 
 ### Wrappers/Middlewares ###
 
