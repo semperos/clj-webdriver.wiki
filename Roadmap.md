@@ -23,6 +23,12 @@ Just as the WebDriver Java object has now been superseded by the Driver record, 
  * The Driver record could register "wrapper functions" that act as middlewares (see below)
  * The Driver could house extra meta-data, useful both for pure Clojure programming and for configuration with things like the Selenium Grid
 
+### Enlive Integration ###
+
+Creating an object for every element on the page you need to identify is a bit heavy. If you need to interact with an element, this makes sense, but if you only need to ensure that the source code of the page includes certain elements with certain HTML attributes, a lighter-weight mechanism could be beneficial.
+
+Idea: Use the `page-source` function to pull down the source of the current page and integrate Christophe Grand's [Enlive](https://github.com/cgrand/enlive) library to allow Enlive-style queries against that source code.
+
 ### Wrappers/Middlewares ###
 
 Beyond simply interactions with the page, this library should allow developers to gather information about the elements, the page or the browser at any given point. To help foster this, it would be nice to be able to "wrap" functionality around the means of interacting with the page, and allow developers to write middlewares that do things like custom reporting, extra auxiliary validation, or even things that might alter the DOM based on context.
