@@ -7,6 +7,7 @@ This library leverages the [Selenium-WebDriver](http://code.google.com/p/seleniu
 * [[Getting Started]]
 * [[Browser API]]
 * [[Element API]]
+* [[Form Helpers]]
 * [[Caching Support]]
 * [[Grid Support]]
 * [[Firefox Support]]

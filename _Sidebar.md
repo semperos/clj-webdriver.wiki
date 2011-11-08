@@ -3,6 +3,7 @@
  * [[Getting Started]]
  * [[Browser API]]
  * [[Element API]]
+ * [[Form Helpers]]
  * [[Caching Support]]
  * [[Grid Support]]
  * [[Firefox Support]]
