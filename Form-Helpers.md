@@ -22,7 +22,7 @@ As you can see, the *how* looks like what you'd send to `find-it` or use in [[ca
 As conveniences for common use cases, the following shortcuts are built into `quick-fill`:
 
  * If a key is a string (instead of a `find-it` style query), it is assumed to be the id attribute of the element you're targeting
- * If a value is a string (instead of a function), it is assumed to be a string that you want to input into the target element (i.e. the `input-text` function)
+ * If a value is a string (instead of a function), it is assumed to be a string that you want to input into the target element (i.e. with the `input-text` function)
 
 For example:
 ```clj
