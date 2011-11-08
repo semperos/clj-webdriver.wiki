@@ -11,7 +11,7 @@ These are my priorities on the road to 1.0:
 
 ## Feature Wishlist ##
 
-### Element Driver ###
+### Element Driver (active development) ###
 
 Just as the WebDriver Java object has now been superseded by the Driver record, the WebElement Java object should be wrapped in an Element record to allow for the following features:
 
