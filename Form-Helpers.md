@@ -11,8 +11,8 @@ For example:
 
 ```clj
 (quick-fill a-driver
-  [{{:name "foobar"} click},
-   {{:name "wowza"} #(input-text % "Text to type.")}])
+  [{{:name "foobar"}  click},
+   {{:name "wowza"}   #(input-text % "Text to type.")}])
 ```
 
 As you can see, the *how* looks like what you'd send to `find-it` or use in [[cache rules|Caching Support]]. The *what to do* is just a function that accepts one argument: the element that is found. This means that for single-arity functions like `click`, you can just pass the function, whereas functions of higher arity need to be "wrapped" with either an anonymous or partial function that accepts one argument (as in the case of `input-text` above).
@@ -27,6 +27,7 @@ As conveniences for common use cases, the following shortcuts are built into `qu
 For example:
 ```clj
 (quick-fill a-driver
-  [{"target-id" click},
-   {{:name "wowza"} "Text to type.")}])
+  [{"target-id"      click},
+   {{:name "wowza"}  "Text to type.")}
+   {"another-id"     "More text to type"}])
 ```
