@@ -23,3 +23,7 @@ This library leverages the [Selenium-WebDriver](http://code.google.com/p/seleniu
 
  * [[Roadmap]]
  * [[Driver Record]]
+
+## Related Projects ##
+
+ * [webdriver-logic](https://github.com/semperos/webdriver-logic)

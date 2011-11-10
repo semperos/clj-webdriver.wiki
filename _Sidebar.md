@@ -19,3 +19,7 @@
 
  * [[Roadmap]]
  * [[Driver Record]]
+
+## Related Projects ##
+
+ * [webdriver-logic](https://github.com/semperos/webdriver-logic)
