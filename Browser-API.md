@@ -38,6 +38,10 @@ The following functions are defined in the `IDriver` protocol, which encapsulate
  * `title` - Return driver's current title
  * `page-source` - Return source code of the currently loaded page
 
+**Screenshots:**
+
+ * `get-screenshot` - Return a screenshot as a `:file`, `:bytes` or `:base64`, optionally saving to a permanent file if a destination is given
+
 **Closing/Quitting:**
 
  * `close` - Close the current browser window (does not quit the browser if multiple windows are open)
