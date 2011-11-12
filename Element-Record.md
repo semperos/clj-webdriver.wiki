@@ -8,4 +8,4 @@ At the end of the day, it's also nice not to throw Java objects at Clojure devel
 
 The current implementation of the Element record contains only one field: `webelement`. The `find-*` functions act as Element "constructors," returning Element record instances.
 
-If no elements match the `find-*` query provided, a single Element will be instantiated whose `:webelement` field will be `nil`. Note that this means, instead of `NoSuchElementException` calls, you will see more `NullPointerException` calls when acting on Element records that don't exist on the page.
+If no elements match the `find-*` query provided, a single Element will be instantiated whose `:webelement` field will be `nil`. Note that this means, instead of `NoSuchElementException` calls, you will see `NullPointerException` calls when acting on Element records that don't exist on the page.
