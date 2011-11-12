@@ -14,7 +14,7 @@ Once you've used `find-it` to locate an element of interest, you can perform any
 
  * `attribute` - Return the given attribute of the given page element
  * `displayed?`, `visible?`, `present?` - Synonyms for the same function, which returns true or false depending on whether or not the given element is visible on the page
- * `exists?` - Given a **find-it-style form query**, return true or false depending on whether or not the given element exists (this is the only function that takes a query, instead of an element object, the reasoning for which is included in [this Google group thread](https://groups.google.com/d/topic/clj-webdriver/qVztePiwae0/discussion))
+ * `exists?` - Return true if the given element exists **(new signature in version 0.5.x)**
  * `html` - Return the outer HTML of the given page element
  * `location` - Return the X/Y coordinates of the given page element within the view port
  * `location-once-visible` - Return the same as `location`, but only when the given element is made visible by scrolling down the page
