@@ -49,6 +49,7 @@ This library leverages the [Selenium-WebDriver](http://code.google.com/p/seleniu
 
  * [[Roadmap]]
  * [[Driver Record]]
+ * [[Element Record]]
 
 ## Related Projects ##
 
