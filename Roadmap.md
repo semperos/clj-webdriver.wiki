@@ -11,14 +11,6 @@ These are my priorities on the road to 1.0:
 
 ## Feature Wishlist ##
 
-### Element Driver (active development) ###
-
-Just as the WebDriver Java object has now been superseded by the Driver record, the WebElement Java object should be wrapped in an Element record to allow for the following features:
-
- * A proper `exists?` function that takes an Element record as its parameter, instead of the current macro that requires a `find-it` form
- * A proper `present?` function, that checks for both existence and visibility in one fell swoop
- * An enhanced set of "waiting" functions that can leverage the above-mentioned `exists?` and `present?` as needed
-
 ### Driver Record Enhancements ###
  * The Driver record could register "wrapper functions" that act as middlewares (see below)
  * The Driver could house extra meta-data, useful both for pure Clojure programming and for configuration with things like the Selenium Grid
