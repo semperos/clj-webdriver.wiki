@@ -21,6 +21,8 @@ Creating an object for every element on the page you need to identify is a bit h
 
 Idea: Use the `page-source` function to pull down the source of the current page and integrate Christophe Grand's [Enlive](https://github.com/cgrand/enlive) library to allow Enlive-style queries against that source code. Enlive querying is much faster and allows for dealing with the target element's attributes in a normal Clojure map.
 
+Caveat: If this is done, it needs to add some level of integration between clj-webdriver and enlive. If there is no appropriate integration point, then we should just make a page in this wiki as a "how to" for using `page-source` with enlive and let consumers of clj-webdriver's API use enlive separately.
+
 ### Wrappers/Middlewares ###
 
 Beyond simply interactions with the page, this library should allow developers to gather information about the elements, the page or the browser at any given point. To help foster this, it would be nice to be able to "wrap" functionality around the means of interacting with the page, and allow developers to write middlewares that do things like custom reporting, extra auxiliary validation, or even things that might alter the DOM based on context.
