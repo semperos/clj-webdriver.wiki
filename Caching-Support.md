@@ -18,7 +18,7 @@ Here is an example from clj-webdriver's unit tests, showing the initialization o
             :cache-spec {:strategy :basic,
                          :args [],
                          :include [ (fn [element] (= (attribute element :class) "external")),
-                                    {:css "ol#pages"}]}))
+                                    {:css "ol#pages"}]}}))
 ```
 
 ### Strategies ###
