@@ -27,12 +27,12 @@ For a list of available strategies, take a look at the [core.cache](https://gith
 
 Here are the keyword shortcuts for the currently-available caching strategies:
 
- * `:basic`
- * `:fifo`
- * `:lru`
- * `:lirs`
- * `:ttl`
- * `:lu`
+ * `:basic` - A basic cache
+ * `:fifo` - First In First Out cache
+ * `:lru` - Least Recently Used cache
+ * `:lirs` - Low Inter-reference Recency Set replacement cache
+ * `:ttl` - Time To Live cache
+ * `:lu` - Least Used cache
 
 Unless you have specific needs to the contrary, you're probably safe just using `:basic`. Depending on your application, a time-based `:ttl` cache might also be appropriate, if you elements change over determined periods of time on a given page load. Considering the amount of data generally displayed on a single web page, the other strategies are probably "overkill" in terms of their algorithms for efficiently storing and returning cached values.
 
