@@ -38,7 +38,7 @@ Unless you have specific needs to the contrary, you're probably safe just using 
 
 ### Cache Rules ###
 
-Cache rules are the heart of the clj-webdriver cache system. If caching is enabled (i.e. you've defined a cache strategy), then the `find-it` function automatically checks for cache rules in your `:cache-spec` and performs caching automatically based on those rules. You must choose either a whitelisting approach (`:include`) or a blacklisting one (`:exclude`). For either approach, your `:include`/`:exclude` entry consists of a vector of individual cache rules.
+Cache rules are the heart of the clj-webdriver cache system. If caching is enabled (i.e. you've defined a cache strategy), then the `find-it` function automatically checks for cache rules in your `:cache-spec` and performs caching automatically based on those rules. You must choose either a whitelisting approach (`:include`) or a blacklisting one (`:exclude`). For either approach, your `:include`/`:exclude` entry consists of a vector of individual cache rules. See the above code snippet for an example.
 
 These cache rules can be one of the following:
 
