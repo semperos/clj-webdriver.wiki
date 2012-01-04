@@ -13,10 +13,11 @@ By default, clj-webdriver allows you to initialize an empty element cache by pas
 Here is an example from clj-webdriver's unit tests, showing the initialization of a new Driver record using the `:basic` cache strategy, no additional arguments (because `BasicCache` doesn't take any) and a couple of `:include` rules:
 
 ```clj
-(def dr (to (new-driver :firefox {:strategy :basic,
-                                  :args [],
-                                  :include [ (fn [element] (= (attribute element :class) "external")),
-                                             {:css "ol#pages"}]}) test-base-url))
+(def dr (to (new-driver {:browser :firefox,
+                         :cache-spec {:strategy :basic,
+                                      :args [],
+                                      :include [ (fn [element] (= (attribute element :class) "external")),
+                                                 {:css "ol#pages"}]}) test-base-url))
 ```
 
 ### Strategies ###
