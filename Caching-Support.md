@@ -22,7 +22,7 @@ Here is an example from clj-webdriver's unit tests, showing the initialization o
 
 ### Strategies ###
 
-For a list of available strategies, take a look at Fogus' [clache](https://github.com/fogus/clache) library. In terms of the storage strategy, clj-webdriver simply uses an `atom` that wraps one of clache's cache types. By specifying the `:strategy` and by providing a vector of `:args` to feed to the constructor of that strategy (again, look at clache's API), clj-webdriver will instantiate the appropriate store inside the `:element-cache` attribute of your Driver record.
+For a list of available strategies, take a look at the [core.cache](https://github.com/clojure/core.cache) library. In terms of the storage strategy, clj-webdriver simply uses an `atom` that wraps one of the supported cache types. By specifying the `:strategy` and by providing a vector of `:args` to feed to the constructor of that strategy (again, look at the core.cache API), clj-webdriver will instantiate the appropriate store inside the `:element-cache` attribute of your Driver record.
 
 Here are the keyword shortcuts for the currently-available caching strategies:
 
