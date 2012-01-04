@@ -7,9 +7,9 @@ Starting a browser means two things: an actual web browser is opened (Firefox, C
 To start a browser, you can use one of two functions, as follows:
 
 ```clj
-(def driver (new-driver :firefox))
+(def driver (new-driver {:browser :firefox}))
 
-(def driver (start :firefox "http://example.com"))
+(def driver (start {:browser :firefox} "http://example.com"))
 ```
 
 The `start` function calls `new-driver` and immediately points the driver at a URL, instead of the default blank page.
