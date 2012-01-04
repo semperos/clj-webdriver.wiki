@@ -1,6 +1,6 @@
-Selenium-WebDriver provides some developer-facing caching facilities, specifically when leveraging their built-in PageObject design pattern API. However, this does not mesh with Clojure as naturally as it does in the Java API.
+Selenium-WebDriver provides some developer-facing caching facilities, specifically when leveraging their built-in `PageObject` design pattern API. However, this does not mesh with Clojure as naturally as it does in the Java API.
 
-For this reason, clj-webdriver provides its own caching mechanisms for caching page elements based on Fogus' [clache](https://github.com/fogus/clache) caching library. Due to the design of Selenium-WebDriver, the objects that point to page elements are only valid within the lifetime of a given page load; if you refresh the page, or navigate away from and back to a given page, the objects used to discover elements initially will no longer be valid. For this reason, clj-webdriver's caching functionality is particularly effective for large pages or form-based pages, where you will re-use certain elements repeatedly, and do not want to incur the cost of refinding them for every operation.
+For this reason, clj-webdriver provides element caching on a per-page basis via Clojure's `core.cache` library. Read on for usage details.
 
 ## Usage ##
 
