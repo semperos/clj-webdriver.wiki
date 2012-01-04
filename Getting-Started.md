@@ -4,7 +4,7 @@ Here's an example of logging into Github:
 
 ```clojure
     (use 'clj-webdriver.core)
-    (def b (start :firefox "https://github.com"))
+    (def b (start {:browser :firefox} "https://github.com"))
 
     ;; Click "Login" link
     (-> b
@@ -23,6 +23,6 @@ Here's an example of logging into Github:
     
     ;; Click the "Log in" button"
     (-> b
-        (find-it :input {:value #"Log"}) ; use regular expressions
-        click)                           ; also used optional tag arg, :input
+        (find-it {:tag :input, :value #"Log"}) ; use regular expressions
+        click)                                 ; also used optional tag arg, :input
 ```
