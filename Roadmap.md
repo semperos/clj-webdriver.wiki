@@ -4,16 +4,17 @@ This wiki page is the replacement for the `TODO.md` file previously in this repo
 
 These are my priorities on the road to 1.0:
 
- * Element record implementation (see below)
- * Complete Selenium-WebDriver API coverage (or pure Clojure replacements where appropriate, e.g. caching)
- * More maintainable implementations of the `find-*` functions
- * 100% test coverage
+ * Element record implementation [DONE]
+ * Complete Selenium-WebDriver API coverage (or pure Clojure replacements where appropriate, e.g. caching) [ONGOING]
+ * More maintainable implementations of the `find-*` functions [HALF-DONE]
+ * 100% test coverage [ONGOING]
 
 ## Feature Wishlist ##
 
 ### Driver Record Enhancements ###
  * The Driver record could register "wrapper functions" that act as middlewares (see below)
  * The Driver could house extra meta-data, useful both for pure Clojure programming and for configuration with things like the Selenium Grid
+ * As perhaps a sister project, the Driver could maintain a data structure representing actions, successes and failures, which could then be leverage to generate reports
 
 ### Wrappers/Middlewares ###
 
@@ -25,5 +26,6 @@ Result-wrappers would allow wrapping around the result of an interaction with th
 
 ## Tests ##
 
- * Need greater diversity of browsers for test coverage (not possible with Travis, at the moment)
+ * Need to setup a CI environment (Travis not working out, sadly)
+ * Need greater diversity of browsers for test coverage (folks are welcome to help out here)
  * Need to test Grid-based functions
