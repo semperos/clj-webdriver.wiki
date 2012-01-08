@@ -31,5 +31,5 @@ The `execute` method delegates to a more generic `HTTPCommandExecutor` which acc
 
 This, however, leaves us bound to a map in the Java implementation that correlates names to end-points, meaning that we would not have direct access to the Wire Protocol and, if new features were added to it, we'd have to wait for the Java implementation to catch up.
 
-TODO: See where the instance of `HTTPCommandExecutor` gets instantiated.
+TODO: See about getting our hands on the host/port/sessionId needed to interact with a server once it's been started.
 
