@@ -13,7 +13,7 @@
       <td><code>[clj-webdriver "0.4.4"]</code></td>
     </tr>
     <tr>
-      <td>[Pre-Release]((http://clojars.org/search?q=clj-webdriver))</td>
+      <td>[Pre-Release](http://clojars.org/search?q=clj-webdriver)</td>
       <td>Jan 4 2012</td>
       <td><code>[clj-webdriver "0.5.0-alpha4]</code></td>
   </tbody>
