@@ -84,3 +84,7 @@ The protocol `IOptions` manages cookie handling (thus called to be consistent wi
  * `delete-cookie` - Delete a cookie
  * `delete-cookie-named` - Delete a cookie, given only its name
  * `delete-all-cookies` - Delete all cookies in the current driver session
+
+## Remote WebDriver ##
+
+TODO
