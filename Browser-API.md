@@ -87,4 +87,8 @@ The protocol `IOptions` manages cookie handling (thus called to be consistent wi
 
 ## Remote WebDriver ##
 
-TODO
+In addition to the all-in-one browser drivers that Selenium-WebDriver comes with, the API also provides a way to start a standalone server that acts as a "hub" for any number of browsers you might want to start up.
+
+The `RemoteWebDriver` functionality is used by all the existing browser drivers under the hood, but this requires you to depend on the API support for each individual browser. By providing a mechanism for starting up a server manually, you have maximum control over protocol that lies at the heart of Selenium-WebDriver, the `JsonWireProtocol`.
+
+More documentation will be forthcoming, but for now you can look at the code in `clj-webdriver.remote-server` for starting up this standalone "hub" server and for starting up driver instances against it. You can look at `clj-webdriver.remote-driver` for functionality that (to my mind) seems only useful when dealing with remote drivers. For an example of how to use all of this together, see `clj-webdriver.wire` at the bottom.
