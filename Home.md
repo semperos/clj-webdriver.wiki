@@ -9,13 +9,14 @@
   <tbody>
     <tr>
       <td>Stable</td>
-      <td>Nov 4 2011</td>
-      <td><code>[clj-webdriver "0.4.4"]</code></td>
+      <td>Feb 14 2012</td>
+      <td><code>[clj-webdriver "0.5.0"]</code></td>
     </tr>
-    <tr>
+    <!-- <tr>
       <td>Pre-Release</td>
       <td>Feb 4 2012</td>
       <td><code>[clj-webdriver "0.5.0-beta1]</code></td>
+    </tr> -->
   </tbody>
 </table>
 
