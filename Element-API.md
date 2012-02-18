@@ -2,13 +2,13 @@ Once you've positioned your browser driver at the page you want and have setup a
 
 ## Finding Things ##
 
-The heart of clj-webdriver's API is the `find-it` function. This function wraps the various ways that Selenium-WebDriver allows you to find elements and condenses them into a handful of "mini languages" for finding elements on the page, hopefully in a more Clojure-amenable fashion. Since this is the initial way people start playing with this API, I will continue to maintain the most up-to-date information about it on the README:
+The heart of clj-webdriver's API is the `find-element` function. This function wraps the various ways that Selenium-WebDriver allows you to find elements and condenses them into a handful of "mini languages" for finding elements on the page, hopefully in a more Clojure-amenable fashion. Since this is the initial way people start playing with this API, I will continue to maintain the most up-to-date information about it on the README:
 
 [README](https://github.com/semperos/clj-webdriver#readme)
 
 ## Element Actions ##
 
-Once you've used `find-it` to locate an element of interest, you can perform any number of actions on the element:
+Once you've used `find-element` to locate an element of interest, you can perform any number of actions on the element:
 
 **Element Information:**
 
