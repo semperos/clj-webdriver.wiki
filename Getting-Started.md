@@ -8,21 +8,21 @@ Here's an example of logging into Github:
 
     ;; Click "Login" link
     (-> b
-        (find-it {:text "Login"})
+        (find-element {:text "Login"})
         click)
     
     ;; Input username/email into the "Login or Email" field
     (-> b
-        (find-it {:class "text", :name "login"}) ; use multiple attributes
+        (find-element {:class "text", :name "login"}) ; use multiple attributes
         (input-text "username"))
     
     ;; Input password into the "Password" field
     (-> b
-        (find-it {:xpath "//input[@id='password']"}) ; even in "easy" mode, you still
+        (find-element {:xpath "//input[@id='password']"}) ; even in "easy" mode, you still
         (input-text "password"))                     ; have :xpath and :css options
     
     ;; Click the "Log in" button"
     (-> b
-        (find-it {:tag :input, :value #"Log"}) ; use regular expressions
+        (find-element {:tag :input, :value #"Log"}) ; use regular expressions
         click)                                 ; also used optional tag arg, :input
 ```
