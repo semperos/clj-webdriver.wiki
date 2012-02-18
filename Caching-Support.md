@@ -38,16 +38,16 @@ Unless you have specific needs to the contrary, you're probably safe just using 
 
 ### Cache Rules ###
 
-Cache rules are the heart of the clj-webdriver cache system. If caching is enabled (i.e. you've defined a cache strategy), then the `find-it` function automatically checks for cache rules in your `:cache-spec` and performs caching automatically based on those rules. You must choose either a whitelisting approach (`:include`) or a blacklisting one (`:exclude`). For either approach, your `:include`/`:exclude` entry consists of a vector of individual cache rules. See the above code snippet for an example.
+Cache rules are the heart of the clj-webdriver cache system. If caching is enabled (i.e. you've defined a cache strategy), then the `find-element` function automatically checks for cache rules in your `:cache-spec` and performs caching automatically based on those rules. You must choose either a whitelisting approach (`:include`) or a blacklisting one (`:exclude`). For either approach, your `:include`/`:exclude` entry consists of a vector of individual cache rules. See the above code snippet for an example.
 
 These cache rules can be one of the following:
 
  * A function which takes a single page element as argument, and returns true or false. If true, then an `:include` rule will include such elements, and an `:exclude` rules will exclude them.
- * A map. If you think about the `find-it` function, then a map represents a `find-it` query. For the sake of consistency, map entries must match exactly to enable/disable caching for a given map structure.
- * A vector. Again, thinking back to the `find-it` function, a vector represents an ancestry-based query. Just like a map, this query must match exactly.
+ * A map. If you think about the `find-element` function, then a map represents a `find-element` query. For the sake of consistency, map entries must match exactly to enable/disable caching for a given map structure.
+ * A vector. Again, thinking back to the `find-element` function, a vector represents an ancestry-based query. Just like a map, this query must match exactly.
 
 So there are two main avenues for testing cacheability: test the element itself using a function, or test the query used to find the function. The former allows for a nice functional approach, where your cache rules consist of predicates that depend on the state of page elements. The latter allows for more complex caching rules, because you can limit caching to richer query structures, giving you access to information not available within individual page elements themselves (e.g. the hierarchy above the element).
 
 ## Accessing the Cache Directly ##
 
-The protocol used to implement clj-webdriver's caching support is exposed publicly, so you can manipulate the cache safely by looking at the `IElementCache` protocol and calling its functions. These functions massage different Clojure data structures to provide uniform keys for insertion and retrieval, due to the complexities of the `find-it` function's parameters. For this reason, CRUD-style operations should be executed via the protocol functions and not via standard Clojure hash functions, unless you have a good reason to do otherwise.
+The protocol used to implement clj-webdriver's caching support is exposed publicly, so you can manipulate the cache safely by looking at the `IElementCache` protocol and calling its functions. These functions massage different Clojure data structures to provide uniform keys for insertion and retrieval, due to the complexities of the `find-element` function's parameters. For this reason, CRUD-style operations should be executed via the protocol functions and not via standard Clojure hash functions, unless you have a good reason to do otherwise.
