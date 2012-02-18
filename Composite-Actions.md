@@ -18,7 +18,7 @@ Clj-webdriver provides equivalent Clojure functions for individual methods in th
 (perform my-comp-act)
 ```
 
-The following actions are exposed for use with `Driver` instances:
+The following actions are available for composite actions:
 
  * `click-and-hold`
  * `double-click`
@@ -30,8 +30,13 @@ The following actions are exposed for use with `Driver` instances:
  * `move-to-element`
  * `release`
 
-Use these when you only need to use one (e.g., you only need to execute a double-click, or a drag-and-drop).
+If you want to use these in one-off situations, they can be used individually against a `Driver` instance.
 
-If you need to compose actions as seen in the above examples, note that clj-webdriver has extended `org.openqa.selenium.interactions.Actions` and `Action` of the same package. This allows the two macros `->actions` and `->build-composite-actions` to encapsulate the use of Java objects, while making it easy to string together these advanced actions.
+### Underlying Implementation ###
 
-Note that **only the above functions** are supported with composite actions, due to Selenium-WebDriver's API. Also note that the `->actions` and `->build-composite-actions` macros are **threading macros**, so you do not need to pass in a `driver` instance to the functions in the body of each macro.
+If you need to compose actions as seen in the above examples, note that clj-webdriver has extended `org.openqa.selenium.interactions.Actions` and `CompositeAction` of the same package. This allows the two macros `->actions` and `->build-composite-actions` to encapsulate the use of these Java objects, while making it easy to string together the advanced actions listed above.
+
+Two important notes:
+
+ 1. **Only the above functions** are supported with composite actions, due to Selenium-WebDriver's API. 
+ 2. The `->actions` and `->build-composite-actions` macros are **threading macros**, so you should not pass in a `driver` instance to the functions in the body of each macro.
