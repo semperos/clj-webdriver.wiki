@@ -26,7 +26,6 @@
 ## Development Topics ##
 
  * [[Roadmap]]
- * [[WebDriver in Clojure]]
  * [[Driver Record]]
  * [[Element Record]]
 
