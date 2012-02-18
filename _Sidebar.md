@@ -4,6 +4,7 @@
  * [[Browser API]]
  * [[Element API]]
  * [[Form Helpers]]
+ * [[Composite Actions]]
  * [[Caching Support]]
  * [[Grid Support]]
  * [[Firefox Support]]

@@ -12,11 +12,11 @@
       <td>Feb 14 2012</td>
       <td><code>[clj-webdriver "0.5.0"]</code></td>
     </tr>
-    <!-- <tr>
+    <tr>
       <td>Pre-Release</td>
-      <td>Feb 4 2012</td>
-      <td><code>[clj-webdriver "0.5.0-beta1]</code></td>
-    </tr> -->
+      <td>Feb 18 2012</td>
+      <td><code>[clj-webdriver "0.6.0-alpha1]</code></td>
+    </tr>
   </tbody>
 </table>
 
@@ -28,6 +28,7 @@ This library leverages the [Selenium-WebDriver](http://code.google.com/p/seleniu
  * [[Browser API]]
  * [[Element API]]
  * [[Form Helpers]]
+ * [[Composite Actions]]
  * [[Caching Support]]
  * [[Grid Support]]
  * [[Firefox Support]]
