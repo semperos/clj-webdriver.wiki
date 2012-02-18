@@ -1,6 +1,7 @@
 ## Table of Contents ##
 
  * [[Getting Started]]
+ * [[Taxi - Concise, High-level API]]
  * [[Browser API]]
  * [[Element API]]
  * [[Form Helpers]]
