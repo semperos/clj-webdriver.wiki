@@ -3,11 +3,11 @@
 If you find a bug in the **current release** and want to fix it, please:
 
  * Fork this library (use Github)
- * Checkout the branch for the current release (e.g. looks like 0.4.x)
+ * Checkout the branch for the current release (e.g. looks like 0.5.x)
  * Create a new branch off of that and check it out - `git checkout -b my-new-branch`
  * Fix the bug, and **add a test that shows that the bug is fixed.**
  * Commit your code locally and push to your fork - `git add . && git commit -m "Your Message" && git push origin my-new-branch`
- * Go to your fork on Github, to the branch you used to develop (`my-new-branch`), and click the "Pull Request" button. Make sure your pull request is issued against the appropriate branch on clj-webdriver, e.g. 0.4.x.
+ * Go to your fork on Github, to the branch you used to develop (`my-new-branch`), and click the "Pull Request" button. Make sure your pull request is issued against the appropriate branch on clj-webdriver, e.g. 0.5.x.
  * Add some comments to your pull request so I understand what your code is supposed to do.
 
 ## New Features ##
