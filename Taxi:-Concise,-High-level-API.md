@@ -15,7 +15,7 @@ For a quick introduction, here is the getting started example, using Taxi instea
   (input-text "your_password")
   submit)
 
-;; Or using a with-driver form:
+;; Or using a with-driver form that quits the browser at the end:
 (with-driver {:browser :firefox}
   (to "https://github.com")
   (click "a[href*='login']")
