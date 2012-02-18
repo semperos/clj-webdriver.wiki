@@ -14,6 +14,15 @@ For a quick introduction, here is the getting started example, using Taxi instea
 (-> "#password"
   (input-text "your_password")
   submit)
+
+;; Or using a with-driver form:
+(with-driver {:browser :firefox}
+  (to "https://github.com")
+  (click "a[href*='login']")
+  (input-text "#login_field" "your_username")
+  (-> "#password"
+    (input-text "your_password")
+    submit))
 ```
 
 Whereas the goal of the core API is flexibility in how one queries the page, the goal of the Taxi API is to provide a set of pluggable defaults that makes things more concise for your test cases.
@@ -22,11 +31,11 @@ Whereas the goal of the core API is flexibility in how one queries the page, the
 
 There are only two pieces of state handled "in the background": a `Driver` instance and a finder function.
 
-The `Driver` instance is specified just as in the core namespace; you pass in a `:browser`, as well as an optional `:cache-spec` if you want to use [[Caching Support]]. You can always access the driver instance in the var `clj-webdriver.taxi/*driver*`.
+The `Driver` instance is specified just as in the core namespace; you pass in a `:browser`, as well as an optional `:cache-spec` if you want to use [[Caching Support]]. You can always access the driver instance in the var `clj-webdriver.taxi/*driver*`, though you should use `set-driver!` if you just need to start the browser.
 
-The finder function is the really new concept. A finder function takes a single query argument and returns all the elements that match that query. Alternatively, if an `Element` record itself is passed in as the query argument, it is returned unchanged. The `clj-webdriver.taxi` namespace provides two finder functions by default, `css-finder` and `xpath-finder`, with CSS querying as the default (per [recommendations from the Selenium-WebDriver community](https://groups.google.com/d/topic/selenium-developers/2dAiBKSAYhY/discussion))
+The finder function is the new concept. A finder function takes a single query argument and returns all the elements that match that query. Alternatively, if an `Element` record itself is passed in as the query argument, it is returned unchanged. The `clj-webdriver.taxi` namespace provides two finder functions by default, `css-finder` and `xpath-finder`, with CSS querying as the default (per [recommendations from the Selenium-WebDriver community](https://groups.google.com/d/topic/selenium-developers/2dAiBKSAYhY/discussion)). You can always access the finder function directly in the var `clj-webdriver.taxi/*finder-fn*`, though you should use `set-finder!` if you just need to change the default value.
 
-Here are their implementations, to make things clearer:
+Here are the implementations of the built-in `css-finder` and `xpath-finder`, to make things clearer:
 
 ```clj
 (defn css-finder
@@ -44,9 +53,9 @@ Here are their implementations, to make things clearer:
     (core/find-elements *driver* {:xpath q})))
 ```
 
-Note that these functions leverage the internal `*driver*` instance, and pass that to `core/find-elements` using a default finding method (in these cases, `:css` and `:xpath` options). In conjunction with this, all functions that logically only take one `Element` (e.g., `click`, `input-text`, etc.) simply take the first element returned by these finder functions.
+Note that these functions leverage the internal `*driver*` instance, and pass that to `core/find-elements` using a default finding method (in these cases, `:css` and `:xpath` options). In conjunction with this, all functions that logically only take one `Element` (e.g., `click`, `input-text`, etc.) simply take the first element returned by these finder functions. This means that you can model your own finder functions on the examples above, if you need custom functionality.
 
-These two facts combined allow us to write `(click "a#my_button")` instead of the much longer `(click driver (find-element {:css "a#my_button"})`. More important than the length of the second function is that it allows for several different ways of accomplishing the same query. Here are just a few:
+These facts combined allow us to write `(click "a#my_button")` instead of the much longer `(click driver (find-element {:css "a#my_button"})`. More important than the length of the second function, however, is that it allows for several different ways of accomplishing the same query. Here are just a few:
 
 ```clj
 (find-element {:css "a#my_button"})
