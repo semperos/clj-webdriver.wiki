@@ -9,8 +9,8 @@
   <tbody>
     <tr>
       <td>Stable</td>
-      <td>Feb 14 2012</td>
-      <td><code>[clj-webdriver "0.5.0"]</code></td>
+      <td>Feb 15 2012</td>
+      <td><code>[clj-webdriver "0.5.1"]</code></td>
     </tr>
     <tr>
       <td>Pre-Release</td>
