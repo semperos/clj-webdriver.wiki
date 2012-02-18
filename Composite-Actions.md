@@ -34,11 +34,11 @@ If you want to use these in one-off situations, they can be used individually ag
 
 ### Underlying Implementation ###
 
-If you need to compose actions as seen in the above examples, note that clj-webdriver has extended `org.openqa.selenium.interactions.Actions` and `CompositeAction` of the same package. This allows the two macros `->actions` and `->build-composite-actions` to encapsulate the use of these Java objects, while making it easy to string together the advanced actions listed above.
+If you need to compose actions as seen in the above examples, note that clj-webdriver has extended `org.openqa.selenium.interactions.Actions` and `CompositeAction` of the same package. This allows the two macros `->actions` and `->build-composite-action` to encapsulate the use of these Java objects, while making it easy to string together the advanced actions listed above.
 
 The `->actions` macro threads an instance of `Actions` that is attached to every `Driver` record, finally calling the `.perform()` method of the `Actions` class and returning the `Driver` originally passed in. The `->build-composite-action` macro also threads an instance of `Actions` attached to the given `Driver`, but returns a `CompositeAction` object. The `perform` function is simply a wrapper around the `.perform()` method of the `CompositeAction` class.
 
 Two important notes:
 
  1. **Only the above functions** are supported with composite actions, due to Selenium-WebDriver's API. 
- 2. The `->actions` and `->build-composite-actions` macros are **threading macros**, so you should not pass in a `driver` instance to the functions in the body of each macro.
+ 2. The `->actions` and `->build-composite-action` macros are **threading macros**, so you should not pass in a `driver` instance to the functions in the body of each macro.
