@@ -49,7 +49,7 @@ The following functions are defined in the `IDriver` protocol, which encapsulate
 
 ## Finding Things ##
 
-The heart of clj-webdriver's API is the `find-it` function. This function wraps the various ways that Selenium-WebDriver allows you to find elements and condenses them into a handful of "mini languages" for finding elements on the page, hopefully in a more Clojure-amenable fashion. Since this is the initial way people start playing with this API, I will continue to maintain the most up-to-date information about it on the README: 
+The heart of clj-webdriver's API is the `find-element` function. This function wraps the various ways that Selenium-WebDriver allows you to find elements and condenses them into a handful of "mini languages" for finding elements on the page, hopefully in a more Clojure-amenable fashion. Since this is the initial way people start playing with this API, I will continue to maintain the most up-to-date information about it on the README: 
 
 [README](https://github.com/semperos/clj-webdriver#readme)
 
