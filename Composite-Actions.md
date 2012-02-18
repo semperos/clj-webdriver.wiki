@@ -1,6 +1,6 @@
 As part of an effort to support more complex user interactions, Selenium-WebDriver has added an `Actions` class that handles things like drag-and-drop functionality (see [this page](http://code.google.com/p/selenium/wiki/AdvancedUserInteractions) on their wiki).
 
-Clj-webdriver provides equivalent Clojure functions for individual methods in that class, as well as two macros to help build composite actions and execute them. See the following two examples:
+Clj-webdriver provides equivalent Clojure functions for individual methods in that class, as well as two specialized threading macros to help build composite actions and execute them. See the following two examples:
 
 ```clj
 ;; Compose several advanced actions and immediately perform them on the page
@@ -35,6 +35,8 @@ If you want to use these in one-off situations, they can be used individually ag
 ### Underlying Implementation ###
 
 If you need to compose actions as seen in the above examples, note that clj-webdriver has extended `org.openqa.selenium.interactions.Actions` and `CompositeAction` of the same package. This allows the two macros `->actions` and `->build-composite-actions` to encapsulate the use of these Java objects, while making it easy to string together the advanced actions listed above.
+
+The `->actions` macro threads an instance of `Actions` that is attached to every `Driver` record, finally calling the `.perform()` method of the `Actions` class and returning the `Driver` originally passed in. The `->build-composite-action` macro also threads an instance of `Actions` attached to the given `Driver`, but returns a `CompositeAction` object. The `perform` function is simply a wrapper around the `.perform()` method of the `CompositeAction` class.
 
 Two important notes:
 
