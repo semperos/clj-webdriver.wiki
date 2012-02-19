@@ -27,6 +27,10 @@ For a quick introduction, here is the getting started example, using Taxi instea
 
 Whereas the goal of the core API is flexibility in how one queries the page, the goal of the Taxi API is to provide a set of pluggable defaults that makes things more concise for your test cases.
 
+### Available Functionality ###
+
+All of the lower-level protocols specified in the `core` namespace have equivalents in the `taxi` namespace, where appropriate. See the pages in this wiki for browser- and element-oriented parts of the API, as well as features for caching and grid support.
+
 ### Configuration ###
 
 There are only two pieces of state handled "in the background": a `Driver` instance and a finder function.
