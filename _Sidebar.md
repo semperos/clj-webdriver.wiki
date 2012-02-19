@@ -1,5 +1,4 @@
-
-## Table of Contents ##
+### Table of Contents ###
 
 ### High-Level API (Taxi) ###
 
