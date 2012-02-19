@@ -28,16 +28,24 @@ This library leverages the [Selenium-WebDriver](http://code.google.com/p/seleniu
 
 ## Table of Contents ##
 
+### High-Level API (Taxi) ###
+
  * [[Introduction: Taxi]]
  * [[Taxi API Documentation]]
+
+### Core API ###
+
  * [[Browser API]]
  * [[Element API]]
  * [[Form Helpers]]
  * [[Composite Actions]]
+ * [[Low-level Wrappers]]
+
+### Extra Features ###
+
  * [[Caching Support]]
  * [[Grid Support]]
  * [[Firefox Support]]
- * [[Low-level Wrapper]]
 
 ## Resources ##
 
