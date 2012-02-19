@@ -1,4 +1,4 @@
-<h2 style="font-size: 2em;">Table of Contents</h2>
+<h2 style="font-size: 2em !important;">Table of Contents</h2>
 
 ### High-Level API (Taxi) ###
 
