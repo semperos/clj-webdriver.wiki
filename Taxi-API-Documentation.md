@@ -1,4 +1,4 @@
-<div class="namespace-docs" id="content"><pre class="doc"></pre><div class="public" id="var-add-cookie"><h3>add-cookie</h3><div class="usage"><code>(add-cookie cookie)</code></div><pre class="doc">Add the given `cookie` to the browser session.
+<div class="namespace-docs" id="content"><div class="public" id="var-add-cookie"><h3>add-cookie</h3><div class="usage"><code>(add-cookie cookie)</code></div><pre class="doc">Add the given `cookie` to the browser session.
 </pre></div><div class="public" id="var-attribute"><h3>attribute</h3><div class="usage"><code>(attribute q attr)</code></div><pre class="doc">For the first element found with query `q`, return the value of the given `attribute`.
 </pre></div><div class="public" id="var-back"><h3>back</h3><div class="usage"><code>(back)</code><code>(back n)</code></div><pre class="doc">Navigate back in the browser history, optionally `n` times.
 </pre></div><div class="public" id="var-clear"><h3>clear</h3><div class="usage"><code>(clear q)</code></div><pre class="doc">Clear the contents (the HTML value attribute) of the first form element found with query `q`.
