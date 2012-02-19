@@ -1,4 +1,4 @@
-### **Table of Contents** ###
+<h3 style="font-size: 2em;">Table of Contents</h3>
 
 ### High-Level API (Taxi) ###
 
