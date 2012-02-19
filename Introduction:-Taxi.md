@@ -1,8 +1,13 @@
 **For API Documentation, see [[Taxi API Documentation]]**
 
-Available as of version 0.6.0-alpha1, clj-webdriver now sports a concise, high-level API for interacting with browsers called the Taxi API. Leveraging the work done with implementing Selenium-WebDriver in terms of records and protocols, the Taxi API provides some stateful defaults and a number of utility functions that provide a more unified way of querying web pages and require fewer keystrokes to accomplish the same tasks.
+Clj-webdriver provides several layers of abstraction over Selenium-WebDriver. The Taxi API represents the highest-level, most concise way for interacting with the browser and elements on the page. Its primary features include:
 
-As an example, here is how to log into Github using the Taxi API:
+ * Simple mechanisms for opening/closing browsers
+ * Default CSS query capability for finding elements on the page
+ * Functions for managing HTML elements, multiple open windows, cookies, test timeouts, and more
+ * Seamless interop with lower levels of clj-webdriver's API
+
+As a quick example, here is how to log into Github using the Taxi API:
 
 ```clj
 (use 'clj-webdriver.taxi)
@@ -17,26 +22,17 @@ As an example, here is how to log into Github using the Taxi API:
   (input-text "your_password")
   submit)
 (quit)
-
-;; Or using a with-driver form that quits the browser at the end:
-(with-driver {:browser :firefox}
-  (to "https://github.com")
-  (click "a[href*='login']")
-  (input-text "#login_field" "your_username")
-  (-> "#password"
-    (input-text "your_password")
-    submit))
 ```
 
-Whereas the goal of the core API is flexibility in how one queries the page, the goal of the Taxi API is to provide a set of pluggable defaults that makes things more concise for your test cases.
+Whereas the goal of clj-webdriver's Core API is flexibility in how one queries the page and an explicit, functional style, the goal of the Taxi API is to provide a set of pluggable defaults that makes things more concise while writing tests.
 
 ### Configuration &amp; Details ###
 
-There are only two pieces of state handled "in the background": a `Driver` instance and a finder function.
+There are only two pieces of state handled "in the background": a `Driver` instance and a finder function. These are controlled with `set-driver!` and `set-finder!` respectively.
 
-The `Driver` instance is specified just as in the core namespace; you pass in a `:browser`, as well as an optional `:cache-spec` if you want to use [[Caching Support]]. You can always access the driver instance in the var `clj-webdriver.taxi/*driver*`, though you should use `set-driver!` if you just need to start the browser.
+The `Driver` instance is specified just as in the core namespace; you pass in a `:browser`, as well as an optional `:cache-spec` if you want to use [[Caching Support]]. You can always access the `Driver` record in the var `clj-webdriver.taxi/*driver*`, though you should use `set-driver!` when possible.
 
-The finder function is the new concept. A finder function takes a single query argument and returns all the elements that match that query. Alternatively, if an `Element` record itself is passed in as the query argument, it is returned unchanged. The `clj-webdriver.taxi` namespace provides two finder functions by default, `css-finder` and `xpath-finder`, with CSS querying as the default (per [recommendations from the Selenium-WebDriver community](https://groups.google.com/d/topic/selenium-developers/2dAiBKSAYhY/discussion)). You can always access the finder function directly in the var `clj-webdriver.taxi/*finder-fn*`, though you should use `set-finder!` if you just need to change the default value.
+A finder function takes a single query argument and returns all the elements that match that query. Alternatively, if an `Element` record itself is passed in as the query argument, it is returned unchanged (this allows for nice function composition). The `clj-webdriver.taxi` namespace provides two finder functions by default, `css-finder` and `xpath-finder`, with CSS querying as the default (per [recommendations from the Selenium-WebDriver community](https://groups.google.com/d/topic/selenium-developers/2dAiBKSAYhY/discussion)). You can always access the finder function directly in the var `clj-webdriver.taxi/*finder-fn*`, though you should use `set-finder!` when possible.
 
 Here are the implementations of the built-in `css-finder` and `xpath-finder`, to make things clearer:
 
