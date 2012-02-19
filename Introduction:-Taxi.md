@@ -3,7 +3,7 @@
 Clj-webdriver provides several layers of abstraction over Selenium-WebDriver. The Taxi API represents the highest-level, most concise way for interacting with the browser and elements on the page. Its primary features include:
 
  * Simple mechanisms for opening/closing browsers
- * Default CSS query capability for finding elements on the page
+ * Default CSS query capability for finding elements on the page (configurable)
  * Functions for managing HTML elements, multiple open windows, cookies, test timeouts, and more
  * Seamless interop with lower levels of clj-webdriver's API
 
