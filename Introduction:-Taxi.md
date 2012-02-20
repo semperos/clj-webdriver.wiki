@@ -1,4 +1,4 @@
-**For API Documentation, see [[Taxi API Documentation]]**
+**For API Documentation with examples, see [[Taxi API Documentation]]**
 
 Clj-webdriver provides several layers of abstraction over Selenium-WebDriver. The Taxi API represents the highest-level, most concise way for interacting with the browser and elements on the page. Its primary features include:
 
