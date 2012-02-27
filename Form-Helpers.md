@@ -21,7 +21,7 @@ As you can see, the *how* looks like what you'd send to `find-element` or use in
 
 As soon as the current page reloads or changes in a Selenium-WebDriver browser instance, Selenium-WebDriver's "cache" of element objects for that page expires, and Selenium-WebDriver will throw an exception if you attempt to reference an element object for an "expired" page. For this reason, the default `quick-fill` behavior of returning a seq of all targeted elements will throw an exception if you submit the form.
 
-For this reason, `quick-fill` takes an optional third boolean parameter that, if set to `true`, will allow the form to submit and will not return a seq of the targeted elements (since Selenium-WebDriver would throw an exception).
+If you want to submit the page as part of a set of `quick-fill` actions, use `quick-fill-submit` instead. It will return `nil` instead of the elements affected, thus allowing you to submit the form.
 
 ### Shortcuts ###
 
