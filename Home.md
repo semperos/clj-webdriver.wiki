@@ -15,7 +15,7 @@
     <tr>
       <td>Pre-Release</td>
       <td>Feb 29 2012</td>
-      <td><code>[clj-webdriver "0.6.0-alpha4]</code></td>
+      <td><code>[clj-webdriver "0.6.0-alpha5]</code></td>
     </tr>
   </tbody>
 </table>
