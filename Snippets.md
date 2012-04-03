@@ -19,4 +19,15 @@ Please separate entries with headers that briefly state what the snippet does.
                            (conj state item)
                            state))
                        [] elements)))))
+
+;; Usage (Taxi API)
+(set-driver! {:browser :firefox} "https://github.com")
+
+;; How many links are on the home page?
+(count (elements "a"))
+;=> 61
+
+;; How about finding the "Explore" link using a Regex?
+(filter-elements-by-regex {:text #"(?i)explore"} (elements "a"))
+;=> (#clj_webdriver.element.Element{:webelement #<Tag: <a>, Text: Explore GitHub, Href: https://github.com/explore, Object: org.openqa.selenium.remote.RemoteWebElement@460960f8>})
 ```
