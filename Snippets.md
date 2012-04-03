@@ -8,7 +8,10 @@ Please separate entries with headers that briefly state what the snippet does.
 (defn filter-elements-by-regex
   "Given a collection of Element records, filter the collection by the regular expression values for the respective attributes in the `attr-val` map. Entries should be HTML attributes."
   [attr-val elements]
-  (let [attr-vals-with-regex (filter-regex-entries attr-val)]
+  (let [attr-vals-with-regex (into {}
+                                   (filter
+                                    #(let [[k v] %] (= java.util.regex.Pattern (class v)))
+                                    attr-val))]
     (flatten (for [[attr value] attr-vals-with-regex]
                (reduce (fn [state item]
                          (if ((fnil (partial re-find value) "")
