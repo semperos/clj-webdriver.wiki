@@ -31,3 +31,25 @@ Please separate entries with headers that briefly state what the snippet does.
 (filter-elements-by-regex {:text #"(?i)explore"} (elements "a"))
 ;=> (#clj_webdriver.element.Element{:webelement #<Tag: <a>, Text: Explore GitHub, Href: https://github.com/explore, Object: org.openqa.selenium.remote.RemoteWebElement@460960f8>})
 ```
+
+## Custom Firefox Profile with Custom Config ##
+
+```clj
+(require '[clj-webdriver.core :as cw])
+(require '[clj-webdriver.firefox :as ff])
+
+(def firebug-extension
+  "/path/to/firebug-1.9.2.xpi")
+
+(def firefox-profile-json "/path/to/firefox/profile")
+
+(spit firefox-profile-json
+      (ff/json
+       (doto (ff/new-profile)
+         (ff/enable-extension firebug-extension)
+         (ff/set-preferences {"extensions.firebug.showFirstRunPage" false}))))
+
+(defn new-firefox-browser []
+  (cw/new-driver {:browser :firefox
+                  :profile (ff/profile-from-json (slurp firebug-profile-json))}))
+```
