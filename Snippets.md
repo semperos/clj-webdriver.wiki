@@ -53,3 +53,12 @@ Please separate entries with headers that briefly state what the snippet does.
   (cw/new-driver {:browser :firefox
                   :profile (ff/profile-from-json (slurp firebug-profile-json))}))
 ```
+
+## How to input text inside an iframe
+```clj
+(switch-to-frame 0)
+(switch-to-active)
+(send-keys "body" "Thanks to noidi_ :)")
+(switch-to-default) ;This is switch back from iframe.
+(click (find-element {:tag :button :type :submit})) ;to submit :)
+```
