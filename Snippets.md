@@ -55,8 +55,9 @@ Please separate entries with headers that briefly state what the snippet does.
 ```
 
 ## How to input text inside an iframe
-Reference http://code.google.com/p/selenium/wiki/FrequentlyAskedQuestions#Q:_How_do_I_type_into_a_contentEditable_iframe?
-http://selenium.googlecode.com/svn/trunk/docs/api/java/org/openqa/selenium/WebDriver.TargetLocator.html
+Reference: 
+[Link1](http://code.google.com/p/selenium/wiki/FrequentlyAskedQuestions#Q:_How_do_I_type_into_a_contentEditable_iframe?)
+[Link2](http://selenium.googlecode.com/svn/trunk/docs/api/java/org/openqa/selenium/WebDriver.TargetLocator.html)
 ```clj
 (switch-to-frame 0)
 (switch-to-active)
