@@ -57,4 +57,4 @@ You can now use the same code as you did for a new remote session from above, bu
   (def driver a-driver))
 ```
 
-If for some reason you can't use these scripts, you can see what default parameters they pass to the `selenium-server-standalone.jar` file for starting up a hub and node on your platform.
+If for some reason you can't use clj-webdriver's Bash utility scripts to manage your hub and nodes, you can see what default parameters they pass to the `selenium-server-standalone.jar` file for starting up a hub and node on your platform.
