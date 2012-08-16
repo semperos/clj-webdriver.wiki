@@ -43,7 +43,7 @@ First, you need to get the Selenium-WebDriver standalone server. Follow these st
  2. Move and rename this JAR to `/opt/selenium-server-standalone.jar`
  3. Grab copies of clj-webdriver's [grid-hub](https://raw.github.com/semperos/clj-webdriver/master/script/grid-hub) and [grid-node](https://raw.github.com/semperos/clj-webdriver/master/script/grid-node) Bash scripts (sorry Windows users)
  4. Run the `grid-hub` script as `./grid-hub start`. Wait until you see output that shows that the hub is listening on port `3333`.
- 5. Run the `grid-node` script as `./grid-hub stop`. Wait until you see that the node has registered with the hub.
+ 5. Run the `grid-node` script as `./grid-node start`. Wait until you see that the node has registered with the hub.
 
 At this point, you have a locally hosted hub and node with a default configuration, ready for testing. You can stop the node and hub by running `./grid-node stop` and `./grid-hub stop` (in that order).
 
@@ -51,7 +51,8 @@ You can now use the same code as you did for a new remote session from above, bu
 
 ```clj
 (let [[a-server a-driver] (new-remote-session {:port 3333
-                                               :host "127.0.0.1"}
+                                               :host "127.0.0.1"
+                                               :existing true}
                                               {:browser :firefox})]
   (def grid-server a-server)
   (def driver a-driver))
