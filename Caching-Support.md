@@ -41,11 +41,8 @@ Cache rules are the heart of the clj-webdriver cache system. If caching is enabl
 
 These cache rules can be one of the following:
 
- * A function which takes a single page element as argument, and returns true or false. If true, then an `:include` rule will include such elements, and an `:exclude` rules will exclude them.
  * A map. If you think about the `find-element` function, then a map represents a `find-element` query. For the sake of consistency, map entries must match exactly to enable/disable caching for a given map structure.
  * A vector. Again, thinking back to the `find-element` function, a vector represents an ancestry-based query. Just like a map, this query must match exactly.
-
-So there are two main avenues for testing cacheability: test the element itself using a function, or test the query used to find the function. The former allows for a nice functional approach, where your cache rules consist of predicates that depend on the state of page elements. The latter allows for more complex caching rules, because you can limit caching to richer query structures, giving you access to information not available within individual page elements themselves (e.g. the hierarchy above the element).
 
 ## Accessing the Cache Directly ##
 
