@@ -52,7 +52,7 @@ This library leverages the [Selenium-WebDriver](http://code.google.com/p/seleniu
  * [Google Group](https://groups.google.com/forum/#!forum/clj-webdriver)
  * [Issue Queue](https://github.com/semperos/clj-webdriver/issues)
  * [Selenium-WebDriver Javadoc](http://selenium.googlecode.com/svn/trunk/docs/api/java/index.html)
- * [[External links]]
+ * [[External Links]]
 
 ## Contributing ##
 
