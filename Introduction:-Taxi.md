@@ -65,3 +65,26 @@ These facts combined allow us to write `(click "a#my_button")` instead of the mu
 While this flexibility is important to the overall power of the clj-webdriver API, often you just need a single, unified way to query the page and author your tests. The Taxi API encourages just such a standardization, and provides added concision as a result.
 
 At this point, all user-facing functionality provided at lower levels are exposed in the Taxi API. Unless you need more direct access to `Driver` or `Element` records (or you just have an aversion to pseudo-non-functional paradigms), you should use the Taxi API for your own development.
+
+### Multiple Browsers ###
+
+If you want to use multiple browsers with the Taxi API, instead of registering a default one with the `set-driver!` function, you may simply create a new `Driver` instance manually and use it with the Taxi API. For example, the following calls to `to` are equivalent:
+
+```clj
+(def driver (new-driver {:browser :chrome}))
+(set-driver! driver)
+
+(to "http://example.com")
+(to driver "http://example.com")
+```
+
+This is true throughout the Taxi API. Any function that implicitly uses the driver registered with `set-driver!` can also optionally take a driver explicitly. In this case, you could start as many browsers as you want, never call `set-driver!`, and just pass them in when needed. For example:
+
+```clj
+(def driver-a (new-driver {:browser :chrome}))
+(def driver-b (new-driver {:browser :firefox}))
+
+(to driver-a "http://clojure.org")
+(to driver-b "http://factorcode.org")
+;; etc.
+```
