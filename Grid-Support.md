@@ -43,6 +43,9 @@ Part of the power of a Grid setup lies in the ability to have a single Grid hub 
 
 Once the driver has been started, this entry expands into four entries inside the returned `Driver` record: `:desired`, `:desired-obj`, `:actual`, and `:actual-obj`. These correspond to Clojure map and Java object versions of both desired (potential) capabilities and actual (realized) capabilities available in a given browser respectively. Providing both allows you to work with capabilities like first-class Clojure data structures, but also access any lower-level functionality exposed by the `DesiredCapabilities` class.
 
+ * [Wiki page for DesiredCapabilities](https://code.google.com/p/selenium/wiki/DesiredCapabilities)
+ * [Relevant Javadoc](http://selenium.googlecode.com/svn/trunk/docs/api/java/index.html)
+
 ## Attaching to Running Hub ##
 
 To use the Selenium-WebDriver Grid to its full potential, you need to start a hub and its nodes manually, providing custom configurations to match your use case. Follow the steps below to download the necessary JAR file and use clj-webdriver's utility scripts for starting Grid hubs and nodes as background processes. You should edit these scripts to include your own custom configuration for your hub and nodes.
