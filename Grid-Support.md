@@ -11,7 +11,7 @@ Using the Selenium-WebDriver Grid only adds two points of complexity to setting 
 
 With clj-webdriver, you can either start up a Grid hub directly from your Clojure code, or you can attach to an existing hub (see below). The `RemoteWebDriver` is the equivalent of your Firefox or Chrome WebDriver, which is your gateway to controlling the browser. In a Grid setup, it is the job of the hub to allocate job runs to nodes that are configured to support them based on browser type, version, and other system properties.
 
-## Show me some code, already! ##
+## Setup ##
 
 You can start up a hub and remote driver in one fell swoop:
 
@@ -23,15 +23,25 @@ You can start up a hub and remote driver in one fell swoop:
   (def driver a-driver))
 ```
 
-This will 1) start a Grid hub and 2) a `RemoteWebDriver` instance that are immediately ready to be used. You can use this `driver` with either the Core API per usual, or with the Taxi API by passing it to `set-driver!`:
+This will (1) start a Grid hub and (2) a `RemoteWebDriver` instance that are immediately ready to be used. You can use this `driver` with either the Core API per usual, or with the Taxi API by passing it to `set-driver!`:
 
 ```clj
 (taxi/set-driver! driver)
 ```
 
-Note that the Taxi API's `set-driver!` function will accept either a browser specification like `{:browser :firefox}` or an already-running `Driver` instance as in the example above.
+Note that the Taxi API's `set-driver!` function will accept either a browser specification like `{:browser :firefox}` or an already-running `Driver` instance as in this example.
 
-At this point, you can use the rest of the clj-webdriver API as expected. Starting a hub and getting a remote driver are the only two points of complexity, for which you can use the `clj-webdriver.remote.server/new-remote-session` function.
+## Browser Capabilities ##
+
+Part of the power of a Grid setup lies in the ability to have a single Grid hub to delegate test runs to nodes with diverse platform and browser configurations. In order to make the Grid hub choose an appropriate node, you have to pass in a set of desired configurations when starting a `RemoteWebDriver` instance. This is accomplished by including a `:capabilities` entry as part of the `browser-spec` in the `new-remote-session` function. For example:
+
+```clj
+(new-remote-session {:port 3003}
+                    {:capabilities {:browser-name "firefox",
+                                    :platform "WINDOWS"}})
+```
+
+Once the driver has been started, this entry expands into four entries inside the returned `Driver` record: `:desired`, `:desired-obj`, `:actual`, and `:actual-obj`. These correspond to Clojure map and Java object versions of both desired (potential) capabilities and actual (realized) capabilities available in a given browser respectively. Providing both allows you to work with capabilities like first-class Clojure data structures, but also access any lower-level functionality exposed by the `DesiredCapabilities` class.
 
 ## Attaching to Running Hub ##
 
