@@ -18,7 +18,7 @@ Once you've used `find-element` to locate an element of interest, you can perfor
  * `html` - Return the outer HTML of the given page element
  * `location` - Return the X/Y coordinates of the given page element within the view port
  * `location-once-visible` - Return the same as `location`, but only when the given element is made visible by scrolling down the page
- * `tag-name` - Return the tag of the given element
+ * `tag` - Return the tag of the given element
  * `text` - Return the textual content of the given page element
  * `value` - A shortcut for `(attribute element :value)`
  * `xpath` - Return the XPath expression which points to the given page element
