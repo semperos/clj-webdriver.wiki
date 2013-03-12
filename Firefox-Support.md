@@ -13,8 +13,14 @@ Support for Firefox currently exceeds that for all other browsers, most notably 
                                (ff/set-preferences {:browser.download.dir "C:/Users/semperos/Desktop",
                                                     :browser.download.folderList 2
                                                     :browser.helperApps.neverAsk.saveToDisk "application/pdf"
+
                                ;; To Disable opening "First-run" Page in Browser for firebug pass the currentVersion of firebug
-                                                    :extensions.firebug.currentVersion "1.10"}))}))
+                                                    :extensions.firebug.currentVersion "1.10"
+
+                               ;; Add a proxy server
+                                                    :network.proxy.http "localhost"
+                                                    :network.proxy.http_port 8080
+                                                    :network.proxy.type 1}))}))
 ```
 
 
