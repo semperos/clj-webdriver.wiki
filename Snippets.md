@@ -65,3 +65,16 @@ Reference:
 (switch-to-default) ;This is switch back from iframe.
 (click (find-element {:tag :button :type :submit})) ;to submit :)
 ```
+
+## Browser X is not working with Latest Version of Web-Driver ##
+When the latest version of "browser X" doesn't work with clj-webdriver, the simplest way to fix that before clj-webdriver does another release, you can *exclude* clj-webdriver's dependency on selenium-server in your own project.clj, and then add it back as a dependency in your own code base. Something like this:
+
+```clj
+(defproject your-project "0.0.1"
+  ;Your code
+  :dependencies [[org.clojure/clojure "1.4.0"]
+                 ;Other dependecies
+                 [clj-webdriver "0.6.0-beta3"
+                  :exclusions [org.seleniumhq.selenium/selenium-server]]
+                 [org.seleniumhq.selenium/selenium-server "2.31.0"]])
+```
