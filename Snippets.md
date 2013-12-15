@@ -78,3 +78,25 @@ When the latest version of "browser X" doesn't work with clj-webdriver, the simp
                   :exclusions [org.seleniumhq.selenium/selenium-server]]
                  [org.seleniumhq.selenium/selenium-server "2.31.0"]])
 ```
+
+## Wait and Click ##
+Wait until an element 'e' exists or fn 'e' returns true, and then click the same element OR optionally, another element 'x'. We discovered this to be quite a common pattern and the concision helps. 
+
+One could think of it as a cousin of quick-fill-submit.
+
+Thanks to [@kapilreddy](https://github.com/kapilreddy) for this version of the utility function.
+
+```clj
+(defn wait-&-click
+  "Wait until an element 'e' exists or fn 'e' returns true, and then click the same element OR
+   optionally, another element 'x'."
+  ([e]
+     (wait-&-click e e))
+  ([e x]
+     (cond
+      (string? e) (wait-until #(exists? e))
+      (fn? e) (wait-until e))
+     (cond
+      (string? x) (click x)
+      (element? x) (core/click x))))
+```
