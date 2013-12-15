@@ -80,7 +80,7 @@ When the latest version of "browser X" doesn't work with clj-webdriver, the simp
 ```
 
 ## Wait and Click ##
-Wait until an element 'e' exists or fn 'e' returns true, and then click the same element OR optionally, another element 'x'. We discovered this to be quite a common pattern and the concision helps. 
+Wait until an element 'e' exists or fn 'e' returns true, and then click the same element OR optionally, another element 'x'. This appears to be quite a common pattern, and the concision helps. 
 
 One could think of it as a cousin of quick-fill-submit.
 
@@ -99,4 +99,24 @@ Thanks to [@kapilreddy](https://github.com/kapilreddy) for this version of the u
      (cond
       (string? x) (click x)
       (element? x) (core/click x))))
+```
+
+## A pattern to use with quick-fill-submit ##
+This can be particularly helpful in case certain form data are required at several places. Areas of application include testing registration forms, login forms, content creation forms etc.
+
+```clj
+;; First express data for target form(s), and then
+;; apply quick-fill-submit to selected form data.
+(def form-data
+  "Designed for use with the \"quick-fill-submit\" helper function."
+  {:signup-form-foo [{"#Email" "foo@moo.too"}
+                     {"#Passwd" "somethingreallysecure"}
+                     {"#signIn" click}])
+
+
+(defn some-function []
+...
+...
+  (apply quick-fill-submit (:signup-form-foo form-data)) ...)
+
 ```
