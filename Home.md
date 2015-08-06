@@ -1,24 +1,4 @@
-<table>
-  <thead>
-    <tr>
-      <th>Release Type</th>
-      <th>Date</th>
-      <th>Leiningen/Maven</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>Stable</td>
-      <td>January 20 2014</td>
-      <td><code>[clj-webdriver "0.6.1"]</code></td>
-    </tr>
-    <tr>
-      <td>Pre-Release</td>
-      <td>(Build locally)</td>
-      <td><code>[clj-webdriver "0.7.0-SNAPSHOT"]</code></td>
-    </tr>
-  </tbody>
-</table>
+See [README](https://github.com/semperos/clj-webdriver/blob/master/README.md) for latest version.
 
 This library leverages the [Selenium-WebDriver](http://code.google.com/p/selenium/) Java library to drive real GUI browsers like Firefox, Chrome, Safari and Internet Explorer, providing both a thin wrapper over the WebDriver API as well as higher-level Clojure functions to make interacting with the browser easier.
 
