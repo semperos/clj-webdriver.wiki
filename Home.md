@@ -19,7 +19,7 @@ This library leverages the [Selenium-WebDriver](http://code.google.com/p/seleniu
 
 ### Extra Features ###
 
- * [[Caching Support]]
+ * (DEPRECATED) [[Caching Support]] 
  * [[Grid Support]]
  * [[Firefox Support]]
 
