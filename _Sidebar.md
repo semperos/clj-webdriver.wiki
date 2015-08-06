@@ -17,7 +17,7 @@
 
 ### Extra Features ###
 
- * [[Caching Support]]
+ * (DEPRECATED) [[Caching Support]]
  * [[Grid Support]]
  * [[Firefox Support]]
 
