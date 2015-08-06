@@ -31,7 +31,7 @@
 ### Contributing ###
 
  * [[How to Contribute]]
- * [[Snippets]]
+ * [[Examples]]
  * [[Acknowledgements]]
 
 ### Development Topics ###
