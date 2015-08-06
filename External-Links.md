@@ -1,5 +1,4 @@
-# Links to Blog Posts/Tutorials related to learn or use clj-webdriver.
-Feel free to add tutorials that will help using Clj-Webdriver by editing this page and adding it to the list.
+Feel free to add to this list.
 
 * [Automated Browser-based Testing with Clojure](http://corfield.org/blog/post.cfm/automated-browser-based-testing-with-clojure)
 * [CSS Selectors CheatSheet (W3C Recommendation)](http://www.w3.org/TR/css3-selectors/#selectors)
