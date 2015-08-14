@@ -28,6 +28,140 @@ If you look inside the version folder for a particular group and artifact id of 
 
 The SHA1 files are files with the SHA1 hash value of the corresponding file's contents, which can be used to verify a successful download of the artifacts. The `.pom` file is a Maven-style XML file that specifies metadata about the corresponding artifact, including its own dependencies. This is how your build tooling is able to discover the transitive dependencies of JAR's you specify in your own `pom.xml` or `project.clj` file.
 
+## What's inside a JAR? ##
+
+A JAR file is actually just a ZIP file with a different extension and some conventions around the contents it contains. A JAR file usually contains a manifest file that specifies things like how the artifact was packaged and whether it has a main class to use when running the JAR via `java -jar`. Here's Clojure's manifest for 1.7.0:
+
+```
+Manifest-Version: 1.0
+Archiver-Version: Plexus Archiver
+Created-By: Apache Maven
+Built-By: hudson
+Build-Jdk: 1.6.0_20
+Main-Class: clojure.main
+```
+
+In addition to the manifest, the project's `pom.xml` file is included in the JAR so that its dependencies can be tracked. Some artifacts are packaged _just_ for their POM file, and act as a convenient way to group together a set of related dependencies (see an example below).
+
+Most importantly, a JAR file contains the code for your library or application. In the case of Clojure, the JAR file can contain a mixture of Clojure source files (ending in `.clj`) as well as compiled Java class files (ending in `.class`). Auxiliary configuration or properties files needed by your code can also be included in the JAR.
+
+Some artifacts are created as a convenient way to pull in a group of related dependencies. These just 
+
+You can inspect the contents of a JAR file by running `jar -tvf` on it at the command line:
+
+```
+jar -tvf selenium-java-2.47.1.jar
+```
+
+The output of this particular JAR is:
+
+```
+     0 Thu Jul 30 10:46:10 EDT 2015 META-INF/
+   131 Thu Jul 30 10:46:08 EDT 2015 META-INF/MANIFEST.MF
+     0 Thu Jul 30 10:46:10 EDT 2015 META-INF/maven/
+     0 Thu Jul 30 10:46:10 EDT 2015 META-INF/maven/org.seleniumhq.selenium/
+     0 Thu Jul 30 10:46:10 EDT 2015 META-INF/maven/org.seleniumhq.selenium/selenium-java/
+  5136 Thu Jul 30 10:45:32 EDT 2015 META-INF/maven/org.seleniumhq.selenium/selenium-java/pom.xml
+   122 Thu Jul 30 10:46:10 EDT 2015 META-INF/maven/org.seleniumhq.selenium/selenium-java/pom.properties
+```
+
+This is an example, mentioned above, of an artifact whose sole purpose is to pull in a group of related JAR's, in this case the JAR's needed to work with Selenium-WebDriver from Java. The dependencies in that POM file are:
+
+```xml
+    <dependencies>
+        <dependency>
+            <groupId>org.seleniumhq.selenium</groupId>
+            <artifactId>selenium-chrome-driver</artifactId>
+            <version>${project.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>org.seleniumhq.selenium</groupId>
+            <artifactId>selenium-edge-driver</artifactId>
+            <version>${project.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>org.seleniumhq.selenium</groupId>
+            <artifactId>selenium-htmlunit-driver</artifactId>
+            <version>${project.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>org.seleniumhq.selenium</groupId>
+            <artifactId>selenium-firefox-driver</artifactId>
+            <version>${project.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>org.seleniumhq.selenium</groupId>
+            <artifactId>selenium-ie-driver</artifactId>
+            <version>${project.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>org.seleniumhq.selenium</groupId>
+            <artifactId>selenium-safari-driver</artifactId>
+            <version>${project.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>org.seleniumhq.selenium</groupId>
+            <artifactId>selenium-support</artifactId>
+            <version>${project.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>org.webbitserver</groupId>
+            <artifactId>webbit</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.seleniumhq.selenium</groupId>
+            <artifactId>selenium-leg-rc</artifactId>
+            <version>${project.version}</version>
+        </dependency>
+    </dependencies>
+```
+
+A more conventional example of a JAR's contents would be clj-webdriver:
+
+```
+jar -tvf clj-webdriver-0.7.1.jar
+```
+
+Whose output is:
+
+```
+   127 Wed Aug 05 21:50:06 EDT 2015 META-INF/MANIFEST.MF
+  2866 Wed Aug 05 21:50:06 EDT 2015 META-INF/maven/clj-webdriver/clj-webdriver/pom.xml
+  2745 Wed Aug 05 21:50:06 EDT 2015 META-INF/leiningen/clj-webdriver/clj-webdriver/project.clj
+  2745 Wed Aug 05 21:50:06 EDT 2015 project.clj
+  6100 Wed Aug 05 21:50:06 EDT 2015 META-INF/leiningen/clj-webdriver/clj-webdriver/README.md
+     0 Wed Aug 05 21:50:06 EDT 2015 META-INF/
+     0 Wed Aug 05 21:50:06 EDT 2015 META-INF/maven/
+     0 Wed Aug 05 21:50:06 EDT 2015 META-INF/maven/clj-webdriver/
+     0 Wed Aug 05 21:50:06 EDT 2015 META-INF/maven/clj-webdriver/clj-webdriver/
+   154 Wed Aug 05 21:50:06 EDT 2015 META-INF/maven/clj-webdriver/clj-webdriver/pom.properties
+    32 Sun Aug 02 00:19:18 EDT 2015 log4j.properties
+     0 Wed Aug 05 14:46:18 EDT 2015 clj_webdriver/
+  6185 Wed Aug 05 09:55:10 EDT 2015 clj_webdriver/cache.clj
+  2598 Thu Jul 30 17:01:42 EDT 2015 clj_webdriver/cookie.clj
+ 19400 Wed Aug 05 17:07:34 EDT 2015 clj_webdriver/core.clj
+  4232 Fri Jul 31 16:48:14 EDT 2015 clj_webdriver/core_by.clj
+ 14570 Thu Jul 30 17:01:42 EDT 2015 clj_webdriver/core_driver.clj
+ 12659 Wed Aug 05 09:54:10 EDT 2015 clj_webdriver/core_element.clj
+  1804 Wed Aug 05 10:57:00 EDT 2015 clj_webdriver/driver.clj
+   709 Thu Jul 30 17:01:42 EDT 2015 clj_webdriver/element.clj
+  1739 Wed Aug 05 13:55:40 EDT 2015 clj_webdriver/firefox.clj
+  2225 Thu Jul 30 17:01:42 EDT 2015 clj_webdriver/form_helpers.clj
+     0 Thu Jul 30 17:01:42 EDT 2015 clj_webdriver/js/
+  2930 Thu Jul 30 17:01:42 EDT 2015 clj_webdriver/js/browserbot.clj
+   594 Thu Jul 30 17:01:42 EDT 2015 clj_webdriver/options.clj
+     0 Wed Aug 05 14:46:18 EDT 2015 clj_webdriver/remote/
+  1046 Thu Jul 30 17:01:42 EDT 2015 clj_webdriver/remote/driver.clj
+  6749 Wed Aug 05 14:46:18 EDT 2015 clj_webdriver/remote/server.clj
+ 46777 Thu Jul 30 17:01:42 EDT 2015 clj_webdriver/taxi.clj
+ 14173 Wed Aug 05 13:55:40 EDT 2015 clj_webdriver/util.clj
+  1900 Thu Jul 30 17:01:42 EDT 2015 clj_webdriver/wait.clj
+  5045 Wed Aug 05 09:54:10 EDT 2015 clj_webdriver/window.clj
+  1668 Wed Aug 05 12:38:34 EDT 2015 clj_webdriver/wire.clj
+```
+
+When running a JVM application, JAR's added to the JVM classpath make their contents available at the root of the classpath. In the above output, this means clj-webdriver's `log4j.properties` file is at the root of the classpath, even though in the project it is saved under a `resources` folder. See [Leiningen's documentation](https://github.com/technomancy/leiningen/blob/master/sample.project.clj) for which folders in your project are "on the classpath" by default and how you can change those settings.
+
 ## Dependency Resolution Problems ##
 
 The biggest problem with automated transitive dependency management is understanding its behavior when two different artifacts both depend on a third artifact. If they both depend on the exact same version, there's no problem; if they depend on different versions, which one "wins"?
