@@ -45,8 +45,6 @@ In addition to the manifest, the project's `pom.xml` file is included in the JAR
 
 Most importantly, a JAR file contains the code for your library or application. In the case of Clojure, the JAR file can contain a mixture of Clojure source files (ending in `.clj`) as well as compiled Java class files (ending in `.class`). Auxiliary configuration or properties files needed by your code can also be included in the JAR.
 
-Some artifacts are created as a convenient way to pull in a group of related dependencies. These just 
-
 You can inspect the contents of a JAR file by running `jar -tvf` on it at the command line:
 
 ```
