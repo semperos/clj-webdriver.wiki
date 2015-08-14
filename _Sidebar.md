@@ -2,6 +2,16 @@
 
 <hr />
 
+### Selenium-WebDriver JAR's ###
+
+ * [[Clojure and Java Dependencies]]
+ * [[selenium-java]]
+ * [[selenium-remote-driver]]
+ * [[selenium-server]]
+ * [[phantomjsdriver]]
+
+<hr />
+
 ### High-Level API (Taxi) ###
 
  * [[Introduction: Taxi]]
@@ -20,6 +30,13 @@
  * (DEPRECATED) [[Caching Support]]
  * [[Grid Support]]
  * [[Firefox Support]]
+
+<hr />
+
+### Troubleshooting ###
+
+ * [[ClassNotFoundError]]
+ * [[NoSuchElementException]]
 
 ### Resources ###
 
