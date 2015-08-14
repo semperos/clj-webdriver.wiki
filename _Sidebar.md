@@ -2,7 +2,7 @@
 
 <hr />
 
-### Selenium-WebDriver JAR's ###
+#### Selenium-WebDriver JAR's ####
 
  * [[Clojure and Java Dependencies]]
  * [[selenium-java]]
@@ -12,12 +12,12 @@
 
 <hr />
 
-### High-Level API (Taxi) ###
+#### High-Level API (Taxi) ####
 
  * [[Introduction: Taxi]]
  * [[Taxi API Documentation]]
 
-### Core API ###
+#### Core API ####
 
  * [[Browser API]]
  * [[Element API]]
@@ -25,7 +25,7 @@
  * [[Composite Actions]]
  * [[Low-level Wrappers]]
 
-### Extra Features ###
+#### Extra Features ####
 
  * (DEPRECATED) [[Caching Support]]
  * [[Grid Support]]
@@ -33,29 +33,29 @@
 
 <hr />
 
-### Troubleshooting ###
+#### Troubleshooting ####
 
  * [[ClassNotFoundError]]
  * [[NoSuchElementException]]
 
-### Resources ###
+#### Resources ####
 
  * [Google Group](https://groups.google.com/forum/#!forum/clj-webdriver)
  * [Issue Queue](https://github.com/semperos/clj-webdriver/issues)
  * [Selenium-WebDriver Javadoc](http://selenium.googlecode.com/svn/trunk/docs/api/java/index.html)
  * [[External Links]]
 
-### Contributing ###
+#### Contributing ####
 
  * [[How to Contribute]]
  * [[Examples]]
  * [[Acknowledgements]]
 
-### Development Topics ###
+#### Development Topics ####
 
  * [[Roadmap]]
 
-### Related Projects ###
+#### Related Projects ####
 
  * [Selenium-WebDriver](http://code.google.com/p/selenium/)
  * [webdriver-logic](https://github.com/semperos/webdriver-logic)
