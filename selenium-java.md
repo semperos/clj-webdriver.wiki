@@ -1,0 +1,1 @@
+For now, read [this section](https://github.com/semperos/clj-webdriver/wiki/Clojure-and-Java-Dependencies#whats-inside-a-jar) on general dependency management, which happens to talk about `selenium-java` specifically.
