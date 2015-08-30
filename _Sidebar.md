@@ -35,7 +35,7 @@
 
 #### Troubleshooting ####
 
- * [[ClassNotFoundError]]
+ * [[ClassNotFoundException]]
  * [[NoSuchElementException]]
 
 #### Resources ####
