@@ -1,4 +1,4 @@
-To quote from the Java documentation, the `ClassNotFoundException` is:
+To quote from the [Java documentation](http://docs.oracle.com/javase/7/docs/api/java/lang/ClassNotFoundException.html), the `ClassNotFoundException` is:
 
 > Thrown when an application tries to load in a class through its string name using:
 >
