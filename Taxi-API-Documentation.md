@@ -689,7 +689,7 @@ Examples:
 
 (input-text "input#login_field" "semperos")</pre></div><div class="public" id="var-set-driver%21"><h3>set-driver!</h3><div class="usage"><code>(set-driver! browser-spec)</code><br /><code>(set-driver! browser-spec url)</code><br /></div><pre class="doc">Set a default `Driver` for this thread, optionally sending it to a starting `url`.
 
-Available browsers are `:firefox`, `:chrome`, `:ie`, `:opera`, and `:htmlunit`.
+Available browsers are `:firefox`, `:chrome`, `:ie`, `:opera`, `:htmlunit` and `:phantomjs`.
 
 Examples:
 =========
