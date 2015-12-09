@@ -22,6 +22,7 @@
 * [drag-and-drop-by](https://github.com/semperos/clj-webdriver/wiki/Taxi-API-Documentation#drag-and-drop-by)
 * [element](https://github.com/semperos/clj-webdriver/wiki/Taxi-API-Documentation#element)
 * [elements](https://github.com/semperos/clj-webdriver/wiki/Taxi-API-Documentation#elements)
+* [element-size](https://github.com/semperos/clj-webdriver/wiki/Taxi-API-Documentation#element-size)
 * [enabled?](https://github.com/semperos/clj-webdriver/wiki/Taxi-API-Documentation#enabled)
 * [execute-script](https://github.com/semperos/clj-webdriver/wiki/Taxi-API-Documentation#execute-script)
 * [exists?](https://github.com/semperos/clj-webdriver/wiki/Taxi-API-Documentation#exists)
@@ -64,7 +65,6 @@
 * [send-keys](https://github.com/semperos/clj-webdriver/wiki/Taxi-API-Documentation#send-keys)
 * [set-driver!](https://github.com/semperos/clj-webdriver/wiki/Taxi-API-Documentation#set-driver)
 * [set-finder!](https://github.com/semperos/clj-webdriver/wiki/Taxi-API-Documentation#set-finder)
-* [size](https://github.com/semperos/clj-webdriver/wiki/Taxi-API-Documentation#size)
 * [submit](https://github.com/semperos/clj-webdriver/wiki/Taxi-API-Documentation#submit)
 * [switch-to-active](https://github.com/semperos/clj-webdriver/wiki/Taxi-API-Documentation#switch-to-active)
 * [switch-to-default](https://github.com/semperos/clj-webdriver/wiki/Taxi-API-Documentation#switch-to-default)
@@ -290,7 +290,15 @@ Examples:
 ;;
 ;; Save a seq of anchor tags (links) for later.
 ;;
-(def target-elements (elements "a"))</pre></div><div class="public" id="var-enabled%3F"><h3>enabled?</h3><div class="usage"><code>(enabled? q)</code><br /><code>(enabled? driver q)</code><br /></div><pre class="doc">Return true if the first form element found with query `q` is enabled (not disabled).
+(def target-elements (elements "a"))
+
+</pre></div><div class="public" id="var-element-size"><h3>element-size</h3><div class="usage"><code>(element-size q)</code><br /><code>(element-size driver q)</code><br /></div><pre class="doc">Return the size of the first element found with query `q` in pixels as a map of `:width` and `:height`..
+
+Examples:
+=========
+
+(element-size "div#container") ;=&gt; {:width 960, :height 2000} 
+</pre></div><div class="public" id="var-enabled%3F"><h3>enabled?</h3><div class="usage"><code>(enabled? q)</code><br /><code>(enabled? driver q)</code><br /></div><pre class="doc">Return true if the first form element found with query `q` is enabled (not disabled).
 
 Examples:
 =========
@@ -754,12 +762,8 @@ Examples:
 ;; `find-elements-by`, `by-css` and `by-xpath`. The maps `{:css "query"}` and
 ;; `{:xpath "query"}` are themselves acceptable arguments to the `find-elements`,
 ;; function, so that function could have been used instead without the `case` statement.)
-;;</pre></div><div class="public" id="var-size"><h3>size</h3><div class="usage"><code>(size q)</code><br /><code>(size driver q)</code><br /></div><pre class="doc">Return the size of the first element found with query `q` in pixels as a map of `:width` and `:height`..
-
-Examples:
-=========
-
-(size "div#container") ;=&gt; {:width 960, :height 2000} </pre></div><div class="public" id="var-submit"><h3>submit</h3><div class="usage"><code>(submit q)</code><br /><code>(submit driver q)</code><br /></div><pre class="doc">Submit the form that the first form element found with query `q` belongs to (this is equivalent to pressing ENTER in a text field while filling out a form).
+;;
+</pre></div><div class="public" id="var-submit"><h3>submit</h3><div class="usage"><code>(submit q)</code><br /><code>(submit driver q)</code><br /></div><pre class="doc">Submit the form that the first form element found with query `q` belongs to (this is equivalent to pressing ENTER in a text field while filling out a form).
 
 Examples:
 =========
