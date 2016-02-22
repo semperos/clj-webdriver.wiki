@@ -46,7 +46,7 @@
 * [location-once-visible](https://github.com/semperos/clj-webdriver/wiki/Taxi-API-Documentation#location-once-visible)
 * [multiple?](https://github.com/semperos/clj-webdriver/wiki/Taxi-API-Documentation#multiple)
 * [options](https://github.com/semperos/clj-webdriver/wiki/Taxi-API-Documentation#options)
-* [other-window-handles](https://github.com/semperos/clj-webdriver/wiki/Taxi-API-Documentation#other-window-handles)
+* [other-windows](https://github.com/semperos/clj-webdriver/wiki/Taxi-API-Documentation#other-windows)
 * [page-source](https://github.com/semperos/clj-webdriver/wiki/Taxi-API-Documentation#page-source)
 * [present?](https://github.com/semperos/clj-webdriver/wiki/Taxi-API-Documentation#present)
 * [quick-fill](https://github.com/semperos/clj-webdriver/wiki/Taxi-API-Documentation#quick-fill)
@@ -565,12 +565,12 @@ Examples:
 Examples:
 =========
 
-(options "#my-select-list")</pre></div><div class="public" id="var-other-window-handles"><h3>other-window-handles</h3><div class="usage"><code>(other-window-handles)</code><br /><code>(other-window-handles driver)</code><br /></div><pre class="doc">Return a `WindowHandle` for all open windows except the active one.
+(options "#my-select-list")</pre></div><div class="public" id="var-other-windows"><h3>other-windows</h3><div class="usage"><code>(other-windows)</code><br /><code>(other-windows driver)</code><br /></div><pre class="doc">Return a `Window` for all open windows except the active one.
 
 Examples:
 =========
 
-(other-window-handles)</pre></div><div class="public" id="var-page-source"><h3>page-source</h3><div class="usage"><code>(page-source)</code><br /><code>(page-source driver)</code><br /></div><pre class="doc">Return the source code of the current page in the browser.
+(other-windows)</pre></div><div class="public" id="var-page-source"><h3>page-source</h3><div class="usage"><code>(page-source)</code><br /><code>(page-source driver)</code><br /></div><pre class="doc">Return the source code of the current page in the browser.
 
 Examples:
 =========
