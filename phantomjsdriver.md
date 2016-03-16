@@ -4,12 +4,12 @@ As of this writing, if you are able to use the currently most up-to-date version
 
 ```clj
 :dependencies [[com.codeborne/phantomjsdriver "1.2.1"
-                                              :exclusion [org.seleniumhq.selenium/selenium-java
+                                              :exclusions [org.seleniumhq.selenium/selenium-java
                                                           org.seleniumhq.selenium/selenium-server
-                                                          org.seleniumhq.selenium/selenium-remote-driver]
+                                                          org.seleniumhq.selenium/selenium-remote-driver]]
                [org.seleniumhq.selenium/selenium-java "x.y.z"]]
 ```
 
-If you don't add the `:exclusion` you are likely to see aberrant behavior.
+If you don't add the `:exclusions` you are likely to see aberrant behavior.
 
 PhantomJS supports JavaScript execution and even screenshots. Read up on PhantomJS' [documentation](http://phantomjs.org/documentation/) as well as the [implementation of the driver](https://github.com/detro/ghostdriver) (note that this source code is for the 1.2.0 version and under a different group id, but the implementation is much the same and I couldn't find the source code for the com.codeborne artifact).
