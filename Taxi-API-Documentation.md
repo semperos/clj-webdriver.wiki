@@ -679,7 +679,7 @@ Examples:
 ;;
 ;; By visible text of option element
 ;;
-(select-option "#my-select-list" {:value "Foo"})</pre></div><div class="public" id="var-selected-options"><h3>selected-options</h3><div class="usage"><code>(selected-options q)</code><br /><code>(selected-options driver q)</code><br /></div><pre class="doc">Return all selected option elements within the first select list found with query `q`.
+(select-option "#my-select-list" {:text "Foo"})</pre></div><div class="public" id="var-selected-options"><h3>selected-options</h3><div class="usage"><code>(selected-options q)</code><br /><code>(selected-options driver q)</code><br /></div><pre class="doc">Return all selected option elements within the first select list found with query `q`.
 
 Examples:
 =========
