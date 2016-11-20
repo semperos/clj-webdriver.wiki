@@ -26,9 +26,9 @@ A good example is the `[com.codeborne/phantomjsdriver "1.2.1"]` artifact for Pha
 
 ```clj
 :dependencies [[com.codeborne/phantomjsdriver "1.2.1"
-                                              :exclusion [org.seleniumhq.selenium/selenium-java
-                                                          org.seleniumhq.selenium/selenium-server
-                                                          org.seleniumhq.selenium/selenium-remote-driver]]
+                                              :exclusions [org.seleniumhq.selenium/selenium-java
+                                                           org.seleniumhq.selenium/selenium-server
+                                                           org.seleniumhq.selenium/selenium-remote-driver]]
                [org.seleniumhq.selenium/selenium-java "2.47.1"]]
 ```
 
